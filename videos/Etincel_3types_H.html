@@ -205,8 +205,8 @@ addEventListener('resize', fit); fit();
 const marks = () => document.querySelectorAll('#ui .ph').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === PH)); marks();
 if (Q.has('capture')) document.body.classList.add('capture');
 else document.fonts.ready.then(() => {
-  let t0 = performance.now(), paused = false, tp = 0;
-  const loop = now => { let t = paused ? tp : (now - t0) / 1000; if (!paused && t > T.END + 1.5) { t0 = now; t = 0; } render(Math.max(0, Math.min(t, T.END))); requestAnimationFrame(loop); };
+  let t0 = performance.now(), paused = false, tp = 0, fini = false; const retour = () => { if (document.referrer && history.length > 1) history.back(); else location.href = 'https://www.etincel.app/videos.html'; };
+  const loop = now => { let t = paused ? tp : (now - t0) / 1000; if (!paused && t > T.END + 1.5) { if (!fini && window.parent === window) { fini = true; retour(); } else { t0 = now; t = 0; } } render(Math.max(0, Math.min(t, T.END))); requestAnimationFrame(loop); };
   const cur = () => paused ? tp : (performance.now() - t0) / 1000;
   const seek = t => { t = Math.max(0, Math.min(t, T.END)); if (paused) tp = t; else t0 = performance.now() - t * 1000; };
   $('pause').onclick = () => { if (paused) { paused = false; t0 = performance.now() - tp * 1000; $('pause').textContent = 'Pause'; } else { tp = Math.min(cur(), T.END); paused = true; $('pause').textContent = 'Lecture'; } };
