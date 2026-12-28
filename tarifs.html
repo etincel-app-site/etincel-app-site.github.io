@@ -154,25 +154,56 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 
 <script>document.addEventListener('click',function(e){var b=e.target.closest('[data-bascule]');if(!b)return;var it=b.closest('[data-tg]');if(!it)return;it.classList.toggle('open');var o=it.classList.contains('open');b.setAttribute('aria-expanded',o);it.querySelectorAll('.demo-liste').forEach(function(x){x.classList.toggle('o',o)})});</script>
 
-<style id="tarifs-css">@media(min-width:640px){.une-ligne{white-space:nowrap}}@media(max-width:639px){.opt-grille{grid-template-columns:1fr!important}}</style>
+<style id="tarifs-css">@media(min-width:640px){.une-ligne{white-space:nowrap}}@media(min-width:640px){.opt-grille{grid-template-columns:max-content max-content!important;justify-content:start;column-gap:24px!important}.opt-grille>div{display:contents!important}.opt-grille>div:first-child>div{grid-column:1}.opt-grille>div:first-child>div:nth-child(5){grid-column:1/-1}.opt-grille>div:last-child>div{grid-column:2}.opt-grille>div:first-child>div:nth-child(1),.opt-grille>div:last-child>div:nth-child(1){grid-row:1}.opt-grille>div:first-child>div:nth-child(2),.opt-grille>div:last-child>div:nth-child(2){grid-row:2}.opt-grille>div:first-child>div:nth-child(3),.opt-grille>div:last-child>div:nth-child(3){grid-row:3}.opt-grille>div:first-child>div:nth-child(4){grid-row:4}.opt-grille>div:first-child>div:nth-child(5){grid-row:5}}@media(max-width:639px){.opt-grille{grid-template-columns:1fr!important}}</style>
 <script id="tarifs-live">
 /* Prix et fonctions lus dans le Sheet gestion (onglets Tarifs et Options, lecture publique ?tarifs=1). Sans réponse, la page garde son texte. */
 (function () {
   var URL_GESTION = 'https://script.google.com/macros/s/AKfycbw04UBcR4sZ98S5ODc_ecmTD-POJAoYZL81Z0BnV87sEKnpOP-VAPlQBLN-10TFTBZKow/exec';
   function eur(t) { var n = String(t.prix).replace('.', ','); return n + ' €' + (/an/i.test(t.periode) ? ' par an' : (/mois/i.test(t.periode) ? ' par mois' : '')); }
-  function coche(txt) {
+  var ouverte = null, bulle = null;
+  function fermer() { if (ouverte) { ouverte.p.hidden = true; ouverte.ic.style.background = 'transparent'; ouverte.ic.style.color = '#0B6E85'; ouverte.d.setAttribute('aria-expanded', 'false'); ouverte = null; } }
+  function montrerBulle(d, desc) {
+    if (!bulle) { bulle = document.createElement('div'); bulle.setAttribute('role', 'tooltip'); bulle.style.cssText = 'position:fixed;z-index:60;max-width:320px;padding:10px 14px;border-radius:10px;background:#14313B;color:#fff;font-family:inherit;font-size:14px;font-weight:400;line-height:1.4;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none'; document.body.appendChild(bulle); }
+    bulle.textContent = desc; bulle.hidden = false;
+    var r = d.getBoundingClientRect(), w = bulle.offsetWidth;
+    bulle.style.left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)) + 'px';
+    bulle.style.top = (r.bottom + 6 + bulle.offsetHeight > window.innerHeight ? Math.max(8, r.top - 6 - bulle.offsetHeight) : r.bottom + 6) + 'px';
+  }
+  /** Ajoute à une ligne son descriptif (colonne Description de l'onglet Tarifs) : bulle au survol sur ordinateur, déroulé au clic (un seul à la fois). */
+  function attacher(d, t, desc) {
+    if (!desc) return;
+    var ic = document.createElement('span');
+    ic.textContent = 'i'; ic.setAttribute('aria-hidden', 'true');
+    ic.style.cssText = 'flex:none;width:20px;height:20px;box-sizing:border-box;border:1.5px solid #0B6E85;border-radius:50%;color:#0B6E85;font:700 12px/17px Georgia,serif;text-align:center;margin-top:3px';
+    d.appendChild(ic);
+    var p = document.createElement('div'); p.hidden = true; p.textContent = desc;
+    p.style.cssText = 'white-space:normal;margin-top:4px;font-size:14px;font-weight:400;line-height:1.4;color:#4B5D63';
+    t.appendChild(p);
+    d.style.cursor = 'pointer'; d.setAttribute('role', 'button'); d.setAttribute('tabindex', '0'); d.setAttribute('aria-expanded', 'false');
+    var bascule = function () {
+      var etait = ouverte && ouverte.d === d;
+      fermer();
+      if (!etait) { p.hidden = false; ic.style.background = '#0B6E85'; ic.style.color = '#fff'; d.setAttribute('aria-expanded', 'true'); ouverte = {d: d, p: p, ic: ic}; if (bulle) bulle.hidden = true; }
+    };
+    d.addEventListener('click', bascule);
+    d.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bascule(); } });
+    d.addEventListener('mouseenter', function () { if (window.matchMedia('(hover:hover) and (pointer:fine)').matches && !(ouverte && ouverte.d === d)) montrerBulle(d, desc); });
+    d.addEventListener('mouseleave', function () { if (bulle) bulle.hidden = true; });
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermer(); });
+  function coche(txt, desc) {
     var d = document.createElement('div');
     d.style.cssText = 'display:flex;align-items:flex-start;gap:10px;font-size:16px;font-weight:700;line-height:1.35';
     var c = document.createElement('span');
     c.style.cssText = 'flex:0 0 26px;width:26px;height:26px;border-radius:7px;background:#1B7A3E;display:flex;align-items:center;justify-content:center';
     c.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>';
     var t = document.createElement('span'); t.style.cssText = 'flex:1;min-width:0'; t.textContent = txt;
-    d.appendChild(c); d.appendChild(t); return d;
+    d.appendChild(c); d.appendChild(t); attacher(d, t, desc); return d;
   }
   fetch(URL_GESTION + '?tarifs=1').then(function (r) { return r.json(); }).then(function (d) {
-    var liste = (d && d.tarifs) || [], parTitre = {}, parLettre = {}, libelle = {}, i;
+    var liste = (d && d.tarifs) || [], parTitre = {}, parLettre = {}, libelle = {}, descCode = {}, i;
     liste.forEach(function (t) {
-      parTitre[t.titre.toLowerCase()] = t;
+      parTitre[t.titre.toLowerCase()] = t; if (t.description) descCode[t.code] = t.description;
       var m = /^([A-E]) ·/.exec(t.titre); if (m) parLettre[m[1]] = t;
     });
     var cartes = document.querySelectorAll('h2'), carteOptions = null;
@@ -182,6 +213,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
       var tx = sp.textContent.trim(), m = /^([A-E]) ·/.exec(tx), t = parTitre[tx.toLowerCase()] || (m ? parLettre[m[1]] : null);
       if (m) libelle[m[1]] = tx;
       if (t && t.prix > 0 && tx.indexOf('€') < 0) sp.textContent = tx + ' · ' + eur(t);
+      if (t && t.description && sp.parentNode) attacher(sp.parentNode, sp, t.description);
     });
     var codeLettre = {};
     (d.colonnes || []).forEach(function (c) { var m = /^([A-E]) ·/.exec(c.titre); if (m) codeLettre[c.code] = m[1]; });
@@ -209,17 +241,17 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
       if (!p) return;
       var lignes = [];
       var avecModes = cols.some(function (c) { return c.code === 'mode_mystere'; });
-      if (profil === 'Gratuit') { if (!avecModes) { lignes.push('Mode mystère'); lignes.push('Mode lumière'); } }
-      else lignes.push('Tout le plan Gratuit');
+      if (profil === 'Gratuit') { if (!avecModes) { lignes.push({tx: 'Mode mystère'}); lignes.push({tx: 'Mode lumière'}); } }
+      else lignes.push({tx: 'Tout le plan Gratuit'});
       cols.map(function (c, k) { return {c: c, cle: (c.ordre !== null && c.ordre !== undefined) ? c.ordre : (c.code === 'collecte' ? 3 : 1000 + k)}; })
         .sort(function (x, y) { return x.cle - y.cle; }).map(function (x) { return x.c; }).forEach(function (c) {  // ordre = colonne « Ordre d'apparition » de l'onglet Tarifs
         if (c.type === 'nombre') return;
-        if (oui(p, c) && (profil === 'Gratuit' || !oui(gratuit, c))) lignes.push(nom(c));
+        if (oui(p, c) && (profil === 'Gratuit' || !oui(gratuit, c))) lignes.push({tx: nom(c), desc: descCode[c.code]});
       });
       var ev = lim(p, 'evenements'), co = lim(p, 'coadmins'), pl = lim(p, 'places_mystere_lumiere'), pc = lim(p, 'places_collecte');
-      if (ev !== null && co !== null) lignes.push(ev + ' événements · ' + co + (Number(co) > 1 ? ' co-admins' : ' co-admin'));
-      if (pl !== null && pc !== null) lignes.push(pl + ' places · ' + pc + ' en collecte');
-      lignes.forEach(function (tx) { zone.insertBefore(coche(tx), (note && note.parentNode === zone) ? note : lien); });
+      if (ev !== null && co !== null) lignes.push({tx: ev + ' événements · ' + co + (Number(co) > 1 ? ' co-admins' : ' co-admin')});
+      if (pl !== null && pc !== null) lignes.push({tx: pl + ' places · ' + pc + ' en collecte'});
+      lignes.forEach(function (l) { zone.insertBefore(coche(l.tx, l.desc), (note && note.parentNode === zone) ? note : lien); });
     });
   }).catch(function () { /* la page garde son texte actuel */ });
 })();
