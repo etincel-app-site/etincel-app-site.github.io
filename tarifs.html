@@ -180,5 +180,44 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 
 <script>document.addEventListener('click',function(e){var b=e.target.closest('[data-bascule]');if(!b)return;var it=b.closest('[data-tg]');if(!it)return;it.classList.toggle('open');var o=it.classList.contains('open');b.setAttribute('aria-expanded',o);it.querySelectorAll('.demo-liste').forEach(function(x){x.classList.toggle('o',o)})});</script>
 
+<script id="tarifs-live">
+/* Prix lus dans l'onglet Tarifs du Sheet gestion (lecture publique ?tarifs=1). Sans réponse, la page garde son texte. */
+(function () {
+  var URL_GESTION = 'https://script.google.com/macros/s/AKfycbw04UBcR4sZ98S5ODc_ecmTD-POJAoYZL81Z0BnV87sEKnpOP-VAPlQBLN-10TFTBZKow/exec';
+  function eur(t) { var n = String(t.prix).replace('.', ','); return n + ' €' + (/an/i.test(t.periode) ? ' par an' : (/mois/i.test(t.periode) ? ' par mois' : '')); }
+  fetch(URL_GESTION + '?tarifs=1').then(function (r) { return r.json(); }).then(function (d) {
+    var liste = (d && d.tarifs) || [], parTitre = {}, parLettre = {};
+    liste.forEach(function (t) {
+      parTitre[t.titre.toLowerCase()] = t;
+      var m = /^([A-E]) ·/.exec(t.titre); if (m) parLettre[m[1]] = t;
+    });
+    var cartes = document.querySelectorAll('h2');
+    Array.prototype.forEach.call(cartes, function (h) {
+      var carte = h.parentNode, nom = h.textContent.trim(), prix = null, i;
+      var divs = carte.querySelectorAll('div');
+      for (i = 0; i < divs.length; i++) if (divs[i].children.length === 0 && /\[TARIF À LIER\]/.test(divs[i].textContent)) { prix = divs[i]; break; }
+      if (!prix) return;
+      var m = /^Plan (Indiv|Asso|Pro|Premium)$/.exec(nom);
+      if (nom === 'Plan Gratuit') { prix.textContent = '0 €'; return; }
+      if (m) {
+        var t = parTitre[m[1].toLowerCase()];
+        if (!t) return;
+        prix.textContent = eur(t);
+        for (i = 0; i < divs.length; i++) if (/Options et limites : \[lues/.test(divs[i].textContent) && divs[i].children.length === 0) divs[i].textContent = 'Options et limites : ' + (t.description || '');
+        return;
+      }
+      if (nom === 'Options') {
+        var min = null;
+        liste.forEach(function (t) { if (t.type === 'oui/non' && t.prix > 0 && (min === null || t.prix < min)) min = t.prix; });
+        if (min !== null) prix.textContent = 'dès ' + String(min).replace('.', ',') + ' € l\'option';
+        Array.prototype.forEach.call(carte.querySelectorAll('span[style*="flex:1"]'), function (sp) {
+          var tx = sp.textContent.trim(), t = parTitre[tx.toLowerCase()] || (/^[A-E] ·/.test(tx) ? parLettre[tx.charAt(0)] : null);
+          if (t && t.prix > 0 && !/ · \d/.test(tx.slice(-8))) sp.textContent = tx + ' · ' + eur(t);
+        });
+      }
+    });
+  }).catch(function () { /* la page garde son texte actuel */ });
+})();
+</script>
 </body>
 </html>
