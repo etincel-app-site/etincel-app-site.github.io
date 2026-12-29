@@ -1,9 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.etincel.app/</loc></url>
+  <url><loc>https://www.etincel.app/organisateur.html</loc></url>
+  <url><loc>https://www.etincel.app/participant.html</loc></url>
+  <url><loc>https://www.etincel.app/cas-usage.html</loc></url>
+  <url><loc>https://www.etincel.app/tarifs.html</loc></url>
+  <url><loc>https://www.etincel.app/demo.html</loc></url>
   <url><loc>https://www.etincel.app/comment-ca-marche.html</loc></url>
-  <url><loc>https://www.etincel.app/pour-qui.html</loc></url>
   <url><loc>https://www.etincel.app/consentement.html</loc></url>
   <url><loc>https://www.etincel.app/guides.html</loc></url>
-  <url><loc>https://www.etincel.app/faq.html</loc></url>
+  <url><loc>https://www.etincel.app/ressources.html</loc></url>
+  <url><loc>https://www.etincel.app/videos.html</loc></url>
+  <url><loc>https://www.etincel.app/installer.html</loc></url>
+  <url><loc>https://www.etincel.app/faq-organisateur.html</loc></url>
+  <url><loc>https://www.etincel.app/faq-participant.html</loc></url>
+  <url><loc>https://www.etincel.app/mentions-legales.html</loc></url>
+  <url><loc>https://www.etincel.app/cas-atelier-consentement.html</loc></url>
+  <url><loc>https://www.etincel.app/cas-atelier-decouverte-artisan.html</loc></url>
+  <url><loc>https://www.etincel.app/cas-bal-trad.html</loc></url>
+  <url><loc>https://www.etincel.app/cas-cercle-de-parole.html</loc></url>
+  <url><loc>https://www.etincel.app/cas-contact-improvisation.html</loc></url>
+  <url><loc>https://www.etincel.app/cas-festival.html</loc></url>
+  <url><loc>https://www.etincel.app/cas-food-truck.html</loc></url>
+  <url><loc>https://www.etincel.app/cas-forum-associations.html</loc></url>
+  <url><loc>https://www.etincel.app/cas-pratiques-corporelles.html</loc></url>
+  <url><loc>https://www.etincel.app/cas-salon-createurs.html</loc></url>
+  <url><loc>https://www.etincel.app/cas-sejour-adultes.html</loc></url>
+  <url><loc>https://www.etincel.app/cas-soiree-jeux.html</loc></url>
+  <url><loc>https://www.etincel.app/cas-sortie-randonnee.html</loc></url>
+  <url><loc>https://www.etincel.app/cas-speed-dating.html</loc></url>
+  <url><loc>https://www.etincel.app/cas-stand-artisan.html</loc></url>
 </urlset>
