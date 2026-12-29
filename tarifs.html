@@ -191,6 +191,120 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
     d.addEventListener('mouseleave', function () { if (bulle) bulle.hidden = true; });
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermer(); });
+  /* Achat d'options : coches grises, vertes une fois choisies ; plusieurs options possibles, un seul palier à la fois.
+     Avec l'identifiant (repère) de la personne, ce qu'elle a déjà est signalé et déduit, comme dans l'appli (lecture ?quota=). */
+  var choix = [], plans = [], barre = null, CLIENT = null, detail = null;
+  function possede(t) {
+    var o = CLIENT.options || {}, a = o[t.code];
+    if (t.type === 'nombre') return Number(a) > 0;
+    if (t.type === 'palier') { var tt = CLIENT.tarifs.filter(function (x) { return x.code === t.code; })[0] || {}, k = Object.keys(tt.valeurs || {}); return k.length > 0 && k.every(function (c) { return Number(o[c]) >= tt.valeurs[c]; }); }
+    if (t.type === 'pack') return CLIENT.profil === t.titre;
+    return !!a;
+  }
+  function credit(t) {
+    if (!CLIENT || (t.type !== 'pack' && t.type !== 'palier')) return 0;
+    var tous = CLIENT.tarifs, cand = tous.filter(function (u) { return u.type === 'palier' && possede(u); });
+    if (t.type === 'pack') cand = cand.concat(tous.filter(function (u) { return u.type === 'pack' && u.titre === CLIENT.profil; }));
+    var m = cand.filter(function (u) { return u.code !== t.code; }).sort(function (x, y) { return (Number(y.prix) || 0) - (Number(x.prix) || 0); })[0];
+    return m ? (Number(m.prix) || 0) : 0;
+  }
+  function net(t) { return Math.max(0, (Number(t.prix) || 0) - credit(t)); }
+  function eurTxt(n) { return String(Math.round(n * 100) / 100).replace('.', ','); }
+  function majCase(o, on) { o.on = on; o.c.style.background = on ? '#1B7A3E' : '#B7C3C7'; o.c.setAttribute('aria-checked', on ? 'true' : 'false'); }
+  function rendreChoisissable(row, t, lib) {
+    var c = row.firstElementChild, sp = row.children[1]; if (!c || !sp) return;
+    var o = {c: c, t: t, lib: lib, on: false, deja: false, sp: sp, palier: t.type === 'palier'};
+    c.style.cssText += ';background:#B7C3C7;cursor:pointer';
+    c.setAttribute('role', 'checkbox'); c.setAttribute('aria-checked', 'false'); c.setAttribute('tabindex', '0'); c.setAttribute('aria-label', 'Choisir ' + lib);
+    var agir = function (e) {
+      if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+      e.stopPropagation(); e.preventDefault();
+      if (o.deja) return;
+      var on = !o.on;
+      if (on && o.palier) choix.forEach(function (x) { if (x.palier && x !== o) majCase(x, false); });
+      majCase(o, on); majBarre();
+    };
+    c.addEventListener('click', agir); c.addEventListener('keydown', agir);
+    choix.push(o);
+  }
+  /** Remet à jour les lignes, les plans et le total selon la personne identifiée (ou sans identifiant : prix pleins). */
+  function majLignes() {
+    choix.forEach(function (o) {
+      var deja = !!CLIENT && possede(o.t), cr = credit(o.t);
+      o.deja = deja;
+      if (deja) { o.on = false; o.c.style.background = '#1B7A3E'; o.c.setAttribute('aria-checked', 'true'); o.c.setAttribute('aria-disabled', 'true'); o.c.style.cursor = 'default'; }
+      else { o.c.removeAttribute('aria-disabled'); o.c.style.cursor = 'pointer'; majCase(o, o.on); }
+      o.sp.style.opacity = deja ? '.55' : ''; o.c.title = deja ? 'Déjà inclus dans ton profil' : '';
+    });
+    if (detail) {
+      var inclus = choix.filter(function (o) { return o.deja; }).map(function (o) { return o.lib; });
+      var deduits = choix.filter(function (o) { return !o.deja && credit(o.t) > 0; }).map(function (o) { return o.lib + ' : ' + eurTxt(net(o.t)) + ' € (' + eurTxt(credit(o.t)) + ' € déjà payés déduits)'; });
+      detail.textContent = (inclus.length ? 'Déjà inclus (texte grisé) : ' + inclus.join(', ') + '. ' : '') + deduits.join(' ; ');
+    }
+    plans.forEach(function (p) {
+      var mien = !!CLIENT && CLIENT.profil === p.t.titre;
+      if (mien) { p.a.textContent = 'Ton plan actuel'; p.a.style.pointerEvents = 'none'; p.a.style.opacity = '.6'; p.a.removeAttribute('href'); p.a.removeAttribute('target'); return; }
+      p.a.textContent = 'Choisir ce plan'; p.a.style.pointerEvents = ''; p.a.style.opacity = '';
+      if (p.tpl) { p.a.setAttribute('href', p.tpl.replace(/\{(montant|total)\}/g, String(net(p.t)))); p.a.target = '_blank'; p.a.rel = 'noopener noreferrer'; }
+      else { p.a.setAttribute('href', p.base || 'demo.html'); p.a.removeAttribute('target'); }
+    });
+    majBarre();
+  }
+  function majBarre() {
+    if (!barre) return;
+    var sel = choix.filter(function (x) { return x.on; }), total = 0;
+    sel.forEach(function (x) { total += net(x.t); });
+    total = Math.round(total * 100) / 100;
+    var txt = eurTxt(total);
+    barre.total.textContent = sel.length ? 'Total : ' + txt + ' €' : 'Aucune option choisie';
+    barre.bouton.textContent = sel.length === 1 ? 'Choisir cette option' : 'Choisir ces options';
+    var url = '';
+    if (sel.length) {
+      if (barre.lienGeneral) url = barre.lienGeneral.replace(/\{(montant|total)\}/g, String(total));
+      else if (barre.mail) url = 'mailto:' + barre.mail + '?subject=' + encodeURIComponent('Étincel\' : demande d\'options') + '&body=' + encodeURIComponent('Bonjour,\n\nJe souhaite : ' + sel.map(function (x) { return x.lib; }).join(', ') + '\nTotal : ' + txt + ' €\n\nMon identifiant : ' + (CLIENT ? CLIENT.rep : '') + '\n');
+    }
+    var b = barre.bouton;
+    if (url) { b.setAttribute('href', url); b.removeAttribute('aria-disabled'); b.style.opacity = '1'; b.style.pointerEvents = 'auto'; if (/^https?:/i.test(url)) { b.target = '_blank'; b.rel = 'noopener noreferrer'; } else { b.removeAttribute('target'); } }
+    else { b.removeAttribute('href'); b.setAttribute('aria-disabled', 'true'); b.style.opacity = '.45'; b.style.pointerEvents = 'none'; }
+  }
+  function creerBarre(carte, d) {
+    var grille = carte.querySelector('.opt-grille'); if (!grille || !choix.length) return;
+    var aide = document.createElement('p'); aide.textContent = 'Touche les coches pour composer ta commande : plusieurs options possibles, un seul palier à la fois.';
+    aide.style.cssText = 'margin:0 0 12px;font-size:14px;color:#4B5D63'; grille.parentNode.insertBefore(aide, grille);
+    // identifiant : sert à signaler et déduire ce que la personne a déjà
+    var idz = document.createElement('div'); idz.style.cssText = 'margin:0 0 14px';
+    var ligneId = document.createElement('div'); ligneId.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center';
+    var inp = document.createElement('input'); inp.type = 'text'; inp.maxLength = 40; inp.autocomplete = 'off'; inp.setAttribute('aria-label', 'Ton identifiant');
+    inp.placeholder = 'Ton identifiant (appli › Profil), pour déduire ce que tu as déjà';
+    inp.style.cssText = 'flex:1 1 240px;min-width:0;min-height:40px;box-sizing:border-box;border:1.5px solid #B7C3C7;border-radius:20px;padding:0 14px;font:inherit;font-size:14px;background:#fff';
+    var ok = document.createElement('button'); ok.type = 'button'; ok.textContent = 'Déduire';
+    ok.style.cssText = 'min-height:40px;padding:0 18px;border-radius:20px;border:2px solid #0B7285;background:#fff;color:#0B7285;font:inherit;font-weight:800;font-size:14px;cursor:pointer';
+    var msg = document.createElement('p'); msg.setAttribute('aria-live', 'polite'); msg.style.cssText = 'margin:6px 0 0;font-size:14px;color:#4B5D63';
+    detail = document.createElement('p'); detail.style.cssText = 'margin:4px 0 0;font-size:14px;color:#1B7A3E;font-weight:600';
+    ligneId.appendChild(inp); ligneId.appendChild(ok); idz.appendChild(ligneId); idz.appendChild(msg); idz.appendChild(detail); grille.parentNode.insertBefore(idz, grille);
+    var lancer = function () {
+      var rep = inp.value.trim();
+      if (!rep) { CLIENT = null; msg.textContent = ''; majLignes(); return; }
+      if (!/^[0-9a-f]{12}$/i.test(rep)) { msg.textContent = 'L\'identifiant fait 12 caractères (chiffres et lettres de a à f) : copie-le depuis ton profil dans l\'appli.'; return; }
+      msg.textContent = 'Un instant…';
+      fetch(URL_GESTION + '?quota=' + encodeURIComponent(rep)).then(function (r) { return r.json(); }).then(function (c) {
+        if (!c || !c.options || !c.tarifs) throw new Error('vide');
+        c.rep = rep.toLowerCase(); CLIENT = c;
+        msg.textContent = 'Profil trouvé : ' + c.profil + '. Ce que tu as déjà est signalé et déduit.' + (c.profil === 'Gratuit' ? ' Si ce n\'est pas ton profil, vérifie ton identifiant.' : '');
+        majLignes();
+      }).catch(function () { msg.textContent = 'Lecture impossible pour le moment : réessaie, ou écris-nous.'; });
+    };
+    ok.addEventListener('click', lancer);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); lancer(); } });
+    var div = document.createElement('div');
+    div.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid #D5E3E6';
+    var total = document.createElement('span'); total.style.cssText = 'font-size:18px;font-weight:800';
+    var b = document.createElement('a'); b.setAttribute('role', 'button');
+    b.style.cssText = 'flex:1 1 220px;max-width:100%;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:24px;background:#0B7285;color:#fff;font-weight:800;font-size:16px;text-decoration:none';
+    div.appendChild(total); div.appendChild(b); grille.parentNode.insertBefore(div, grille.nextSibling);
+    barre = {total: total, bouton: b, lienGeneral: d.lienGeneral && d.lienGeneral.lien, mail: d.mailGeneral};
+    majLignes();
+  }
   function coche(txt, desc) {
     var d = document.createElement('div');
     d.style.cssText = 'display:flex;align-items:flex-start;gap:10px;font-size:16px;font-weight:700;line-height:1.35';
@@ -214,7 +328,9 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
       if (m) libelle[m[1]] = tx;
       if (t && t.prix > 0 && tx.indexOf('€') < 0) sp.textContent = tx + ' · ' + eur(t);
       if (t && t.description && sp.parentNode) attacher(sp.parentNode, sp, t.description);
+      if (t && t.prix > 0 && sp.parentNode && (d.lienGeneral || d.mailGeneral) && (t.type === 'oui/non' || t.type === 'palier')) rendreChoisissable(sp.parentNode, t, tx);
     });
+    if (carteOptions) creerBarre(carteOptions, d);
     var codeLettre = {};
     (d.colonnes || []).forEach(function (c) { var m = /^([A-E]) ·/.exec(c.titre); if (m) codeLettre[c.code] = m[1]; });
     var prof = d.profils || {}, cols = d.colonnes || [], gratuit = prof.Gratuit || {};
@@ -236,6 +352,8 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
         if (/Mode (mystère|lumière)/.test(x.textContent) && x.querySelector('span')) x.parentNode.removeChild(x);
       });
       var lien = zone.querySelector('a'), note = null;
+      var lp = t && d.liens && d.liens[t.code];  // lien de règlement du plan (onglet Messages, type « paiement »)
+      if (lien && t && t.type === 'pack') plans.push({a: lien, t: t, tpl: (lp && lp.length) ? lp[0].lien : null, base: lien.getAttribute('href')});
       Array.prototype.forEach.call(zone.querySelectorAll(':scope > div'), function (x) { if (/Options et limites/.test(x.textContent)) note = x; });
       if (note) { if (t && t.description) note.textContent = 'Options et limites : ' + t.description; else note.parentNode.removeChild(note); }
       if (!p) return;
@@ -253,6 +371,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
       if (pl !== null && pc !== null) lignes.push({tx: pl + ' places · ' + pc + ' en collecte'});
       lignes.forEach(function (l) { zone.insertBefore(coche(l.tx, l.desc), (note && note.parentNode === zone) ? note : lien); });
     });
+    majLignes();  // liens des plans (prix pleins ou déduits) et total
   }).catch(function () { /* la page garde son texte actuel */ });
 })();
 </script>
