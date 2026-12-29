@@ -194,6 +194,18 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
   /* Achat d'options : coches grises, vertes une fois choisies ; plusieurs options possibles, un seul palier à la fois.
      Avec l'identifiant (repère) de la personne, ce qu'elle a déjà est signalé et déduit, comme dans l'appli (lecture ?quota=). */
   var choix = [], plans = [], barre = null, CLIENT = null, detail = null;
+  /* ===== COMMANDE PAR E-MAIL (PayPal) : bloc isolé. Interrupteur : Sheet de gestion › Messages › ligne « Commande PayPal automatique » (Actif 1 ou 0).
+     Quand il est à 1, « Choisir ce plan » et « Choisir cette option » ouvrent le formulaire de commande-paypal.js au lieu d'un lien direct. ===== */
+  var CMD = false;
+  function cmdOuvrir(codes, lib, total) {
+    var o = {url: URL_GESTION, codes: codes, libelle: lib, total: total, rep: CLIENT ? CLIENT.rep : '', image: 'identifiant-profil.png'};
+    if (window.CommandePayPal) { window.CommandePayPal.ouvrir(o); return; }
+    var sc = document.createElement('script'); sc.src = 'commande-paypal.js';
+    sc.onload = function () { if (window.CommandePayPal) window.CommandePayPal.ouvrir(o); };
+    sc.onerror = function () { window.location.href = 'mailto:admin@etincel.app?subject=' + encodeURIComponent('Étincel\' : commande'); };
+    document.head.appendChild(sc);
+  }
+  /* ===== fin du bloc commande (autres lignes marquées COMMANDE plus bas) ===== */
   function possede(t) {
     var o = CLIENT.options || {}, a = o[t.code];
     if (t.type === 'nombre') return Number(a) > 0;
@@ -260,7 +272,8 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
     barre.bouton.textContent = sel.length === 1 ? 'Choisir cette option' : 'Choisir ces options';
     var url = '';
     if (sel.length) {
-      if (barre.lienGeneral) url = barre.lienGeneral.replace(/\{(montant|total)\}/g, String(total));
+      if (CMD) url = '#commander';  // COMMANDE
+      else if (barre.lienGeneral) url = barre.lienGeneral.replace(/\{(montant|total)\}/g, String(total));
       else if (barre.mail) url = 'mailto:' + barre.mail + '?subject=' + encodeURIComponent('Étincel\' : demande d\'options') + '&body=' + encodeURIComponent('Bonjour,\n\nJe souhaite : ' + sel.map(function (x) { return x.lib; }).join(', ') + '\nTotal : ' + txt + ' €\n\nMon identifiant : ' + (CLIENT ? CLIENT.rep : '') + '\n');
     }
     var b = barre.bouton;
@@ -281,7 +294,19 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
     ok.style.cssText = 'min-height:40px;padding:0 18px;border-radius:20px;border:2px solid #0B7285;background:#fff;color:#0B7285;font:inherit;font-weight:800;font-size:14px;cursor:pointer';
     var msg = document.createElement('p'); msg.setAttribute('aria-live', 'polite'); msg.style.cssText = 'margin:6px 0 0;font-size:14px;color:#4B5D63';
     detail = document.createElement('p'); detail.style.cssText = 'margin:4px 0 0;font-size:14px;color:#1B7A3E;font-weight:600';
-    ligneId.appendChild(inp); ligneId.appendChild(ok); idz.appendChild(ligneId); idz.appendChild(msg); idz.appendChild(detail); grille.parentNode.insertBefore(idz, grille);
+    // petit « ? » : où trouver l'identifiant (capture de la page Profil, identifiant entouré)
+    var qm = document.createElement('button'); qm.type = 'button'; qm.textContent = '?'; qm.setAttribute('aria-label', 'Où trouver mon identifiant ?'); qm.setAttribute('aria-expanded', 'false');
+    qm.style.cssText = 'flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #0B7285;background:#fff;color:#0B7285;font:inherit;font-weight:800;font-size:15px;line-height:1;padding:0;cursor:pointer';
+    var aideId = document.createElement('div'); aideId.hidden = true;
+    aideId.style.cssText = 'margin:10px 0 0;padding:12px 14px;border:1.5px solid #D5E3E6;border-radius:14px;background:#F4FAFB;font-size:14px;color:#1F3A40';
+    var tx = document.createElement('p'); tx.style.cssText = 'margin:0 0 10px';
+    tx.innerHTML = '<b>Où trouver ton identifiant ?</b><br>1. Dans l\'appli, touche l\'icône personne, en haut à droite.<br>2. Dans « Mes options », repère « Mon identifiant » : ce sont 12 caractères. Touche « Copier », puis colle-le ici.';
+    var cap = document.createElement('img'); cap.src = 'identifiant-profil.png'; cap.alt = 'Page Profil de l\'appli : l\'icône personne en haut à droite (1) et l\'identifiant à côté de « Mon identifiant » dans « Mes options » (2), entourés.';
+    cap.loading = 'lazy'; cap.style.cssText = 'display:block;max-width:100%;width:300px;height:auto;border-radius:12px;border:1px solid #D5E3E6';
+    var ex = document.createElement('p'); ex.textContent = 'L\'identifiant de la capture est un exemple.'; ex.style.cssText = 'margin:8px 0 0;font-size:13px;color:#4B5D63';
+    aideId.appendChild(tx); aideId.appendChild(cap); aideId.appendChild(ex);
+    qm.addEventListener('click', function () { aideId.hidden = !aideId.hidden; qm.setAttribute('aria-expanded', aideId.hidden ? 'false' : 'true'); });
+    ligneId.appendChild(inp); ligneId.appendChild(qm); ligneId.appendChild(ok); idz.appendChild(ligneId); idz.appendChild(aideId); idz.appendChild(msg); idz.appendChild(detail); grille.parentNode.insertBefore(idz, grille);
     var lancer = function () {
       var rep = inp.value.trim();
       if (!rep) { CLIENT = null; msg.textContent = ''; majLignes(); return; }
@@ -303,6 +328,13 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
     b.style.cssText = 'flex:1 1 220px;max-width:100%;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:24px;background:#0B7285;color:#fff;font-weight:800;font-size:16px;text-decoration:none';
     div.appendChild(total); div.appendChild(b); grille.parentNode.insertBefore(div, grille.nextSibling);
     barre = {total: total, bouton: b, lienGeneral: d.lienGeneral && d.lienGeneral.lien, mail: d.mailGeneral};
+    if (CMD) b.addEventListener('click', function (e) {  // COMMANDE
+      e.preventDefault();
+      var sel = choix.filter(function (x) { return x.on; });
+      if (!sel.length || b.getAttribute('aria-disabled') === 'true') return;
+      var tot = 0; sel.forEach(function (x) { tot += net(x.t); });
+      cmdOuvrir(sel.map(function (x) { return x.t.code; }), sel.map(function (x) { return x.lib; }).join(', '), Math.round(tot * 100) / 100);
+    });
     majLignes();
   }
   function coche(txt, desc) {
@@ -315,6 +347,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
     d.appendChild(c); d.appendChild(t); attacher(d, t, desc); return d;
   }
   fetch(URL_GESTION + '?tarifs=1').then(function (r) { return r.json(); }).then(function (d) {
+    CMD = !!(d && d.commande && d.commande.paypal);  // COMMANDE
     var liste = (d && d.tarifs) || [], parTitre = {}, parLettre = {}, libelle = {}, descCode = {}, i;
     liste.forEach(function (t) {
       parTitre[t.titre.toLowerCase()] = t; if (t.description) descCode[t.code] = t.description;
@@ -328,7 +361,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
       if (m) libelle[m[1]] = tx;
       if (t && t.prix > 0 && tx.indexOf('€') < 0) sp.textContent = tx + ' · ' + eur(t);
       if (t && t.description && sp.parentNode) attacher(sp.parentNode, sp, t.description);
-      if (t && t.prix > 0 && sp.parentNode && (d.lienGeneral || d.mailGeneral) && (t.type === 'oui/non' || t.type === 'palier')) rendreChoisissable(sp.parentNode, t, tx);
+      if (t && t.prix > 0 && sp.parentNode && (d.lienGeneral || d.mailGeneral || CMD) && (t.type === 'oui/non' || t.type === 'palier')) rendreChoisissable(sp.parentNode, t, tx);
     });
     if (carteOptions) creerBarre(carteOptions, d);
     var codeLettre = {};
@@ -354,6 +387,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
       var lien = zone.querySelector('a'), note = null;
       var lp = t && d.liens && d.liens[t.code];  // lien de règlement du plan (onglet Messages, type « paiement »)
       if (lien && t && t.type === 'pack') plans.push({a: lien, t: t, tpl: (lp && lp.length) ? lp[0].lien : null, base: lien.getAttribute('href')});
+      if (lien && t && t.type === 'pack' && CMD) lien.addEventListener('click', function (e) { e.preventDefault(); cmdOuvrir([t.code], t.titre, net(t)); });  // COMMANDE
       Array.prototype.forEach.call(zone.querySelectorAll(':scope > div'), function (x) { if (/Options et limites/.test(x.textContent)) note = x; });
       if (note) { if (t && t.description) note.textContent = 'Options et limites : ' + t.description; else note.parentNode.removeChild(note); }
       if (!p) return;
