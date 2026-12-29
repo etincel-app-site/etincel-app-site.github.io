@@ -230,5 +230,18 @@ const p = document.getElementById('pause'), dire = () => parent.postMessage({ et
 addEventListener('message', e => { if (e.source !== parent || !e.data) return; if (e.data.etincel === 'pause') p.click(); if (e.data.etincel === 'rejouer') document.getElementById('replay').click(); });
 new MutationObserver(dire).observe(p, { childList: true, characterData: true, subtree: true });
 }</script>
+<style>#fermer-video{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:99999;width:40px;height:40px;border-radius:50%;border:0;padding:0;background:rgba(0,0,0,.45);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:.8}#fermer-video:hover,#fermer-video:focus-visible{opacity:1;background:rgba(0,0,0,.7)}#fermer-video svg{width:18px;height:18px}</style>
+<script>(function(){
+if (window.parent !== window) return; // dans un cadre d'une autre page : pas de croix
+var b = document.createElement('button');
+b.id = 'fermer-video'; b.type = 'button'; b.title = 'Fermer la vidéo'; b.setAttribute('aria-label', 'Fermer la vidéo');
+b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+b.onclick = function () {
+  var d = false;
+  try { d = document.referrer && new URL(document.referrer).host === location.host && history.length > 1; } catch (e) {}
+  if (d) history.back(); else location.href = '../ressources.html';
+};
+document.body.appendChild(b);
+})();</script>
 </body>
 </html>
