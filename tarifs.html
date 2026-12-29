@@ -47,9 +47,10 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
   <div style="padding:64px 48px 24px">
     <h1 style="margin:0 0 16px;font-size:48px;line-height:1.1;font-weight:800">Plans et tarifs</h1>
     <p style="margin:0;font-size:20px;line-height:1.55;color:#3D5560">Les options se choisissent selon vos besoins, à la carte.</p>
+    <p id="msg-chargement" style="margin:16px 0 0;font-size:17px;color:#3D5560">Chargement des tarifs…</p>
   </div>
 
-  <div style="padding:16px 48px 0">
+  <div data-attente style="padding:16px 48px 0;visibility:hidden">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:20px;align-items:start">
       
         <div style="display:flex;flex-direction:column;gap:12px;background:#FFFFFF;border:2px solid #C9DFE3;border-radius:16px;padding:24px">
@@ -82,7 +83,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
     </div>
   </div>
 
-  <div style="padding:20px 48px 24px">
+  <div data-attente style="padding:20px 48px 24px;visibility:hidden">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px">
       
         <div style="display:flex;flex-direction:column;gap:12px;background:#FFFFFF;border:2px solid #C9DFE3;border-radius:16px;padding:24px">
@@ -346,6 +347,9 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
     var t = document.createElement('span'); t.style.cssText = 'flex:1;min-width:0'; t.textContent = txt;
     d.appendChild(c); d.appendChild(t); attacher(d, t, desc); return d;
   }
+  /* ATTENTE : les plans ne s'affichent qu'une fois les vrais prix lus (sinon « [TARIF À LIER] » clignote) ; au bout de 8 s, la page s'affiche telle quelle. */
+  function montrer() { var m = document.getElementById('msg-chargement'); if (m) m.remove(); Array.prototype.forEach.call(document.querySelectorAll('[data-attente]'), function (z) { z.style.visibility = ''; }); }
+  setTimeout(montrer, 8000);
   fetch(URL_GESTION + '?tarifs=1').then(function (r) { return r.json(); }).then(function (d) {
     CMD = !!(d && d.commande && d.commande.paypal);  // COMMANDE
     var liste = (d && d.tarifs) || [], parTitre = {}, parLettre = {}, libelle = {}, descCode = {}, i;
@@ -406,7 +410,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
       lignes.forEach(function (l) { zone.insertBefore(coche(l.tx, l.desc), (note && note.parentNode === zone) ? note : lien); });
     });
     majLignes();  // liens des plans (prix pleins ou déduits) et total
-  }).catch(function () { /* la page garde son texte actuel */ });
+  }).catch(function () { /* la page garde son texte actuel */ }).then(montrer);
 })();
 </script>
 </body>
