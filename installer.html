@@ -1,76 +1,131 @@
 <!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Installer Étincel' · Étincel'</title>
-
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<html lang="fr"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installer son Étincel'</title>
+<meta name="theme-color" content="#c2410c">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon-64.png"><link rel="apple-touch-icon" href="icone-apple-180.png">
 <style>
-body{margin:0}
-a{color:inherit;text-decoration:none}
-a:hover{color:#0B7285}
-summary{list-style:none}summary::-webkit-details-marker{display:none}
-.demo-rond{display:none!important}
-.menu-pc{display:none;justify-content:center;flex-wrap:wrap;align-items:center;gap:4px;width:fit-content;max-width:calc(100% - 48px);margin:-24px auto 0;padding:6px;background:#FFFFFF;border-radius:34px;box-shadow:0 8px 22px rgba(11,95,122,.22);position:relative;z-index:25}
-.menu-pc a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:24px;font-weight:800;font-size:16px;color:#12282E;box-shadow:inset 0 -3px 0 transparent;transition:box-shadow .15s,background .15s}
-.menu-pc a:hover{background:#EAF5F6;box-shadow:inset 0 -3px 0 #F2A900;color:#0B5F7A}
-.menu-pc a.inst{background:#0B5F7A;color:#F7F0E1;margin-left:6px}
-.menu-pc a.inst:hover{background:#0B7285;box-shadow:inset 0 -3px 0 #F2A900;color:#F7F0E1}
-.menu-pc a.cur{color:#0B7285;box-shadow:inset 0 -3px 0 #F2A900}
-@media (min-width:701px){.burger{display:none}.menu-pc{display:flex}.demo-rond{display:flex!important}.bar-demo{display:none}}
-@keyframes halo{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
-@keyframes scint{0%,100%{opacity:.8;transform:scale(.96) rotate(0deg)}50%{opacity:1;transform:scale(1.06) rotate(6deg)}}
-.halo{transform-origin:276px 160px;animation:halo 2.4s ease-in-out infinite}
-.scint{transform-origin:276px 160px;animation:scint 2.4s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.halo,.scint{animation:none}}
-@media (max-width:700px){div[style*="48px"]{padding-left:12px!important;padding-right:12px!important}h1{font-size:32px!important}h2{font-size:24px!important}}
+  :root{--fond:#fff6ec;--texte:#3d1f14;--titre:#a8321a;--titre2:#7a3410;--bt:#c2410c;--bt2:#6b1f06;--bord:#f6d5b8;--bord2:#eab796;--discret:#8a6455;--pale:#ffe3c7;--pale2:#fcd9c4}
+  :root[data-theme=turquoise]{--fond:#eef8fd;--texte:#0f2f3d;--titre:#0a6a8c;--titre2:#08506b;--bt:#0b7fa6;--bt2:#075a78;--bord:#b9e0f0;--bord2:#8ccbe3;--discret:#4d7a8c;--pale:#d2eef9;--pale2:#b9e0f0}
+  :root[data-theme=violet]{--fond:#f8f3ff;--texte:#2e1a47;--titre:#6b21a8;--titre2:#4c1d95;--bt:#7e22ce;--bt2:#4c1d95;--bord:#e2d0f7;--bord2:#cdb0ee;--discret:#77608f;--pale:#eadcfb;--pale2:#e2d0f7}
+  :root[data-theme=safran]{--fond:#fffaf0;--texte:#3a2a05;--titre:#8a6100;--titre2:#664700;--bt:#a87400;--bt2:#6f4d00;--bord:#f5e2ad;--bord2:#ebcd78;--discret:#85703d;--pale:#fbefc6;--pale2:#f5e2ad}
+  :root[data-theme=fuchsia]{--fond:#fff4f9;--texte:#3d1029;--titre:#b01a66;--titre2:#7f1249;--bt:#d3237a;--bt2:#8f1450;--bord:#f6cfe2;--bord2:#ec9dc3;--discret:#8f5875;--pale:#fbdcec;--pale2:#f6cfe2}
+  :root[data-theme=amande]{--fond:#f6faf0;--texte:#22301a;--titre:#4b7424;--titre2:#365519;--bt:#5d8a2c;--bt2:#3d611b;--bord:#d8e6c3;--bord2:#bcd49a;--discret:#65795a;--pale:#e6f0d6;--pale2:#d8e6c3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);font-family:system-ui,sans-serif;color:var(--texte)}
+.bande{height:7px;background:linear-gradient(90deg,#000,#784f17,#5bcefa,#f5a9b8,#fff) left/22% 100% no-repeat,linear-gradient(90deg,#ff4d4d,#ff8a2e,#ffcc20,#7fd35a,#2bb4d0,#4f7fee,#a24cc4) right/77% 100% no-repeat}
+main{max-width:480px;margin:0 auto;padding:20px 18px 40px}
+.top{text-align:center}.top img{width:72px;height:72px;border-radius:50%}
+h1{font-size:26px;color:var(--titre);margin:8px 0 4px}
+.sous{color:var(--discret);margin:0 0 12px;text-align:center;font-size:16px}
+.etape{display:flex;gap:14px;margin-bottom:22px;position:relative}
+.etape:not(:last-of-type)::before{content:"";position:absolute;left:19px;top:42px;bottom:-18px;width:2px;background:var(--bord)}
+.rond{flex:none;width:40px;height:40px;border-radius:50%;background:var(--bt);color:#fff;font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center}
+.corps{flex:1;min-width:0}.corps h2{font-size:19px;margin:6px 0 4px}.corps p{margin:0 0 10px;font-size:16px;line-height:1.4}
+.btn{display:block;width:100%;padding:14px;border-radius:26px;border:0;background:var(--bt);color:#fff;font-weight:700;font-size:16px;text-align:center;margin:8px 0;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn.clair{background:#fff;color:var(--titre);border:1.5px solid var(--bt)}
+.ver{display:inline-block;background:var(--pale);border:1px solid var(--bord);border-radius:12px;padding:2px 9px;font-size:13px;color:var(--titre);font-weight:700;vertical-align:2px}
+.btn .ver{background:#fff}
+.prerequis,.maj{background:#fff;border:1px solid var(--bord);border-radius:18px;padding:14px 16px;margin:0 0 24px}
+.prerequis h2,.maj h2{margin:0 0 8px;font-size:18px;color:var(--titre)}
+.prerequis p{margin:0 0 8px;font-size:16px;line-height:1.4}
+.maj ol{margin:0;padding-left:20px;line-height:1.5;font-size:16px}
+.maj .avance{margin:0 0 10px;color:var(--discret);font-size:14px;font-style:italic}
+.lienmaj{text-align:center;margin:0 0 18px}
+.lienmaj a{display:inline-block;background:#fff;border:1.5px solid var(--bt);color:var(--titre);font-weight:700;border-radius:22px;padding:8px 16px;font-size:15px;text-decoration:none}
+code{background:var(--pale);border-radius:6px;padding:1px 5px;font-size:14px}
+.discret{color:var(--discret);font-size:14px;text-align:center}
+#retour{margin:6px 0 0;min-height:20px;text-align:center;font-size:14px;color:var(--titre);font-weight:700}
+#coller{width:100%;height:120px;margin:8px 0;font-size:12px}
+#reg{position:absolute;right:12px;top:14px;width:46px;height:46px;border-radius:50%;border:1px solid var(--bord2);background:#fff;color:var(--bt);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+    #reg svg{width:22px;height:22px}
+    #panneau{background:#fff;border:1px solid var(--bord);border-radius:18px;padding:14px 16px;margin:56px 0 12px}
+    #panneau[hidden]{display:none}#panneau h3{margin:0 0 4px;color:var(--titre)}#panneau p{margin:0 0 8px;color:var(--discret);font-size:13px}
+    .pastilles{display:flex;gap:12px;align-items:center;margin:6px 0 12px}.pastilles button{width:30px;height:30px;padding:0;border-radius:50%;border:0;cursor:pointer}
+    .pastilles button.choisi{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--texte)}
+    .arc{position:relative;height:64px;border-radius:12px;margin:0 0 12px;touch-action:none;cursor:crosshair;background:linear-gradient(90deg,hsl(0,85%,45%),hsl(30,90%,45%),hsl(60,90%,40%),hsl(120,70%,35%),hsl(180,80%,35%),hsl(220,85%,50%),hsl(270,70%,45%),hsl(330,80%,45%),hsl(359,85%,45%))}
+    .arc[hidden]{display:none}.arc i{position:absolute;top:-4px;bottom:-4px;width:6px;margin-left:-3px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px var(--texte)}
+    .tailles button{margin:4px 6px 0 0;padding:9px 16px;border-radius:999px;border:1px solid var(--bt);background:#fff;color:var(--bt);font-weight:600;cursor:pointer}
+    .tailles button.choisi{background:var(--bt);color:#fff}
+    </style></head><body>
+<div class="bande"></div>
+<main style="position:relative">
+<button id="reg" type="button" aria-label="Paramètres" title="Paramètres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+<div id="panneau" hidden></div>
+<div class="top" style="padding-top:44px"><img src="icone-ronde-192.png" alt=""><h1>Installer mon Étincel'</h1></div>
+<p class="sous">6 étapes, environ 10 minutes.<br>Il te faut un compte Google et un ordinateur.</p>
+<p class="lienmaj"><a href="#maj">Déjà installé ? Mettre à jour ↓</a></p>
 
-.sc-o{display:none!important}.open>.sc-o,.open .sc-o{display:contents!important}.open .sc-f{display:none!important}
-</style>
+<div class="prerequis"><h2>Avant de commencer</h2>
+<p><b><u>Si tu as une adresse Gmail pour ton organisation, connecte-toi à ce compte dans un onglet de navigation privée.</u></b></p>
+<p>Tu peux aussi créer une adresse Gmail du type <code>MONORGA.etincel@gmail.com</code> : les coordonnées restent séparées de ton compte personnel.</p></div>
 
-<style id="demo-fixe">.bar-demo{display:none!important}.demo-rond{display:flex!important;position:fixed!important;right:14px;bottom:14px;top:auto!important;left:auto!important;height:auto!important;padding:0!important;z-index:60;pointer-events:none}.demo-rond>a{top:0!important;pointer-events:auto;width:84px!important;height:84px!important;border-radius:50%!important}.demo-rond>a::before{content:"";position:absolute;inset:0;border-radius:50%;background:#F2A900;animation:halo 2.4s ease-out infinite;z-index:-1}.demo-rond>a::after{content:"";position:absolute;inset:0;border-radius:50%;background:#F2A900;animation:halo 2.4s ease-out 1.2s infinite;z-index:-1}.demo-rond>a>svg{width:68px;height:68px}@media (min-width:701px){.demo-rond{right:28px;bottom:24px}.demo-rond>a{width:90px!important;height:90px!important}}</style></head>
-<body>
+<div class="etape"><div class="rond">1</div><div class="corps"><h2>Copie le Sheet</h2><p>C'est ta base de données, chez toi. Ne la partage pas : elle contiendra les coordonnées des participant·es à tes Étincel'.</p><a class="btn" href="https://docs.google.com/spreadsheets/d/1wvhr8RBUT732Q3cAOgYSq3UTHUVUQ9mSyrYArYFXGMI/copy" target="_blank" rel="noopener" onclick="compter('clic', (document.getElementById('v').textContent || '').replace(/^v/, ''))">Copier le Sheet modèle</a><p>Colle le lien dans la barre d'adresse de navigation privée et valide.</p><p>Renomme le Sheet apparu dans ton Drive en <code>Etincel_MONORGA</code>.</p></div></div>
+<div class="etape"><div class="rond">2</div><div class="corps"><h2>Ouvre Apps Script</h2><p>Ouvre le Sheet par un double clic. Dans le menu du haut : <b>Extensions › Apps Script</b>.</p><p>Le script est déjà intégré au document.</p></div></div>
+<div class="etape"><div class="rond">3</div><div class="corps"><h2>Lance « installer »</h2><p>Choisis <code>installer</code> dans la liste du haut, puis <b>Exécuter</b>.</p><p>Un écran Google te met en garde : accepte les accès demandés. Au besoin : <b>Paramètres avancés</b>, puis <b>Accéder à Etincel (non sécurisée)</b>. C'est ton propre script. Aucun danger.</p></div></div>
+<div class="etape"><div class="rond">4</div><div class="corps"><h2>Déploie</h2><p><b>Déployer › Nouveau déploiement</b>. Clique sur la roue dentée <i>(à gauche)</i> et sélectionne <b>« Application Web »</b>.</p><p>Exécuter en tant que : <b>Moi</b>. Accès : <b>Tout le monde</b>. Puis <b>Déployer</b>.</p></div></div>
+<div class="etape"><div class="rond">5</div><div class="corps"><h2>Ouvre ton lien admin</h2><p>Dans la fenêtre qui s'ouvre, clique sur le lien admin, situé sous le titre « Application Web URL ». Une page t'informe que ton lien arrive par e-mail. Puis clique sur <b>OK</b>.</p><p>Il faut l'ouvrir au moins une fois : c'est ce qui envoie l'e-mail avec le lien d'administration.</p></div></div>
+<div class="etape"><div class="rond">6</div><div class="corps"><h2>Ouvre l'e-mail</h2><p>Dans l'e-mail « Ton accès admin Étincel' est prêt », clique sur <b>Accès à mes étincel'</b>. Garde ce lien pour toi.</p><p>À ta première ouverture sur un téléphone, tu auras la possibilité d'installer l'application.</p></div></div>
 
+<div class="maj" id="maj"><h2>Mettre à jour</h2><p class="avance">Réservé à une gestion avancée.</p>
+<ol><li>Ouvre Apps Script et sélectionne le fichier <code>Code.gs</code> à gauche.</li><li>Dans la fenêtre de droite : <b>Ctrl+A</b>, puis supprime.</li><li>Clique sur le bouton ci-dessous pour copier le code.<button class="btn" id="copier" type="button" style="margin-top:12px">Copier le code <span class="ver" id="v">v…</span></button><div id="retour" role="status"></div><textarea id="coller" hidden readonly></textarea></li><li>Colle le script dans la zone vierge de droite avec <b>Ctrl+V</b> (le code copié ci-dessus).</li><li>Choisis <code>installer</code> dans la liste du haut, puis <b>Exécuter</b>.</li><li><b>Déployer › Gérer les déploiements › crayon › Nouvelle version</b>.</li><li><b>Attention</b> : ne fais pas « Nouveau déploiement », car l'adresse admin changerait.</li></ol></div>
 
-<div style="width:100%;box-sizing:border-box;background:#EAF5F6;font-family:Nunito,system-ui,sans-serif;color:#12282E;display:flex;flex-direction:column">
-  <div style="position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px 48px;background:linear-gradient(90deg,#0B5F7A,#0891B2);z-index:20">
-    <a href="index.html" style="display:flex;align-items:center;gap:10px"><img src="./logo-6-gras.svg" alt="" style="width:64px;height:64px;display:block;margin:-6px 0"><img src="./mot-etincel-creme.png" alt="Étincel'" style="height:42px;width:auto;display:block"></a>
-    <details class="burger">
-      <summary aria-label="Menu" style="list-style:none;cursor:pointer;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(247,240,225,.5);border-radius:12px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F7F0E1" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
-      <div style="position:absolute;left:0;right:0;top:100%;background:#FFFFFF;border-bottom:1px solid #C9DFE3;box-shadow:0 12px 24px rgba(18,40,46,.12);padding:8px 48px 24px;display:flex;flex-direction:column">
-        <a href="organisateur.html" style="display:flex;align-items:center;justify-content:space-between;min-height:56px;border-bottom:1px solid #DCEBEE;font-size:19px;font-weight:700;color:#12282E"><span>Organisateur·rices</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#12282E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><a href="participant.html" style="display:flex;align-items:center;justify-content:space-between;min-height:56px;border-bottom:1px solid #DCEBEE;font-size:19px;font-weight:700;color:#12282E"><span>Participant·es</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#12282E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><a href="cas-usage.html" style="display:flex;align-items:center;justify-content:space-between;min-height:56px;border-bottom:1px solid #DCEBEE;font-size:19px;font-weight:700;color:#12282E"><span>Cas d'usage</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#12282E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><a href="tarifs.html" style="display:flex;align-items:center;justify-content:space-between;min-height:56px;border-bottom:1px solid #DCEBEE;font-size:19px;font-weight:800;color:#0B7285"><span>Tarifs</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#12282E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><a href="ressources.html" style="display:flex;align-items:center;justify-content:space-between;min-height:56px;border-bottom:1px solid #DCEBEE;font-size:19px;font-weight:700;color:#12282E"><span>Ressources</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#12282E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
-        <div style="display:flex;margin-top:20px"><a href="installer.html" style="display:flex;flex:1;box-sizing:border-box;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:26px;border:2px solid #0B7285;color:#0B7285;font-weight:800;font-size:16px">Installer Étincel'</a></div>
-      </div>
-    </details>
-  </div>
-
-  <div class="demo-rond" style="position:sticky;top:60px;z-index:40;height:0;display:flex;justify-content:flex-end;padding-right:32px;box-sizing:border-box"><a href="demo.html" aria-label="Teste la démo" style="position:relative;top:-45px;width:90px;height:90px;border-radius:45px;background:#F2A900;box-shadow:0 6px 18px rgba(18,40,46,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0"><svg width="72" height="72" viewBox="194 78 164 164" aria-hidden="true" style="margin:-6px 0 -10px"><defs><radialGradient id="lueurB"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.45"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient></defs><circle cx="276" cy="160" r="82" fill="url(#lueurB)"/><g ><path d="M290.6 159.2 Q302.0 164.1 316.6 161.4" fill="none" stroke="#0B5F7A" stroke-width="6.16" stroke-linecap="round"/><path d="M287.8 168.6 Q301.5 176.3 314.4 186.5" fill="none" stroke="#0B5F7A" stroke-width="6.82" stroke-linecap="round"/><path d="M283.8 172.4 Q285.6 182.8 294.4 193.4" fill="none" stroke="#0B5F7A" stroke-width="6.16" stroke-linecap="round"/><path d="M279.3 174.3 Q284.4 184.9 287.0 199.0" fill="none" stroke="#0B5F7A" stroke-width="5.94" stroke-linecap="round"/><path d="M269.5 173.4 Q256.8 189.2 250.5 207.3" fill="none" stroke="#0B5F7A" stroke-width="5.28" stroke-linecap="round"/><path d="M263.4 168.2 Q243.7 176.5 228.3 188.8" fill="none" stroke="#0B5F7A" stroke-width="6.82" stroke-linecap="round"/><path d="M261.9 165.4 Q246.7 178.8 228.0 183.4" fill="none" stroke="#0B5F7A" stroke-width="5.50" stroke-linecap="round"/><path d="M261.9 154.3 Q254.6 153.5 243.9 148.3" fill="none" stroke="#0B5F7A" stroke-width="6.60" stroke-linecap="round"/><path d="M265.0 149.6 Q261.1 141.0 250.8 133.0" fill="none" stroke="#0B5F7A" stroke-width="5.50" stroke-linecap="round"/><path d="M269.9 146.2 Q265.0 137.3 260.1 124.7" fill="none" stroke="#0B5F7A" stroke-width="6.82" stroke-linecap="round"/><path d="M277.5 145.1 Q273.2 131.4 277.3 115.9" fill="none" stroke="#0B5F7A" stroke-width="5.50" stroke-linecap="round"/><path d="M286.0 149.1 Q298.8 141.1 309.0 128.4" fill="none" stroke="#0B5F7A" stroke-width="6.38" stroke-linecap="round"/><path d="M289.7 154.8 Q308.9 141.4 329.3 136.5" fill="none" stroke="#0B5F7A" stroke-width="7.04" stroke-linecap="round"/><path d="M270.8 158.9 Q278.1 147.7 291.6 77.7 Q278.1 147.7 280.6 160.8Z" fill="#0B5F7A"/><path d="M280.6 160.8 Q273.4 172.1 263.5 223.8 Q273.4 172.1 270.8 158.9Z" fill="#0B5F7A"/><path d="M276.7 155.0 Q287.9 162.3 330.4 171.0 Q287.9 162.3 274.7 164.8Z" fill="#0B5F7A"/><path d="M274.9 164.8 Q263.5 157.9 208.4 149.1 Q263.5 157.9 276.5 154.9Z" fill="#0B5F7A"/><circle cx="275.7" cy="159.9" r="8" fill="#0B5F7A" stroke="#0B5F7A" stroke-width="5.50"/></g></svg><span style="font-weight:800;font-size:14px;line-height:1;color:#0B5F7A">Démo</span></a></div>
-
-  <div class="menu-pc"><a href="organisateur.html">Organisateur·rices</a><a href="participant.html">Participant·es</a><a href="cas-usage.html">Cas d'usage</a><a href="tarifs.html">Tarifs</a><a href="ressources.html">Ressources</a><a class="inst" href="installer.html">Installer Étincel'</a></div>
-
-  <div style="padding:40px 48px 56px;width:100%;box-sizing:border-box;margin:0 auto">
-    <h1 style="margin:0 0 8px;font-size:40px;line-height:1.15;font-weight:800;color:#0B5F7A;text-align:center">Installer Étincel'</h1>
-    <p style="margin:0 0 8px;font-size:17px;line-height:1.5;color:#3D5560;text-align:center">6 étapes, environ 10 minutes.<br>Il te faut un compte Google et un ordinateur.</p>
-    <p style="margin:0 0 20px;text-align:center"><a href="#maj" style="color:#0B7285;font-weight:700;font-size:16px">Déjà installé ? Mettre à jour ↓</a></p>
-    <div style="background:#fff;border:1px solid #C9DFE3;border-radius:18px;padding:14px 16px;margin:0 0 28px"><h2 style="margin:0 0 8px;font-size:18px;font-weight:800;color:#0B5F7A">Avant de commencer</h2><p style="margin:0 0 8px;font-size:16px;line-height:1.5;font-weight:700;text-decoration:underline">Si tu as une adresse Gmail pour ton organisation, connecte-toi à ce compte dans un onglet de navigation privée.</p><p style="margin:0 0 10px;font-size:16px;line-height:1.5;color:#3D5560">Tu peux aussi créer une adresse Gmail du type <code style="background:#DCEBEE;border-radius:6px;padding:1px 6px;font-size:15px">MONORGA.etincel@gmail.com</code> : les coordonnées restent séparées de ton compte personnel.</p></div>
-    <div style="display:flex;gap:14px;margin-bottom:24px"><div style="flex:0 0 40px;width:40px;height:40px;border-radius:20px;background:#0B7285;color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center">1</div><div style="flex:1;min-width:0"><h2 style="margin:6px 0 6px;font-size:20px;font-weight:800">Copie le Sheet</h2><p style="margin:0 0 10px;font-size:16px;line-height:1.5;color:#3D5560">C'est ta base de données, chez toi. Ne la partage pas : elle contiendra les coordonnées des participant·es à tes Étincel'.</p><a href="https://docs.google.com/spreadsheets/d/1wvhr8RBUT732Q3cAOgYSq3UTHUVUQ9mSyrYArYFXGMI/copy" style="display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:52px;margin:8px 0;border-radius:26px;background:#0B7285;color:#fff;font-weight:800;font-size:17px">Copier le Sheet modèle</a><p style="margin:0 0 10px;font-size:16px;line-height:1.5;color:#3D5560">Colle le lien dans la barre d'adresse de navigation privée et valide.</p><p style="margin:0 0 10px;font-size:16px;line-height:1.5;color:#3D5560">Renomme le Sheet apparu dans ton Drive en <code style="background:#DCEBEE;border-radius:6px;padding:1px 6px;font-size:15px">Etincel_MONORGA</code>.</p></div></div>
-    <div style="display:flex;gap:14px;margin-bottom:24px"><div style="flex:0 0 40px;width:40px;height:40px;border-radius:20px;background:#0B7285;color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center">2</div><div style="flex:1;min-width:0"><h2 style="margin:6px 0 6px;font-size:20px;font-weight:800">Ouvre Apps Script</h2><p style="margin:0 0 10px;font-size:16px;line-height:1.5;color:#3D5560">Ouvre le Sheet par un double clic. Dans le menu du haut : <b>Extensions › Apps Script</b>.</p><p style="margin:0 0 10px;font-size:16px;line-height:1.5;color:#3D5560">Le script est déjà intégré au document.</p></div></div>
-    <div style="display:flex;gap:14px;margin-bottom:24px"><div style="flex:0 0 40px;width:40px;height:40px;border-radius:20px;background:#0B7285;color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center">3</div><div style="flex:1;min-width:0"><h2 style="margin:6px 0 6px;font-size:20px;font-weight:800">Lance « installer »</h2><p style="margin:0 0 10px;font-size:16px;line-height:1.5;color:#3D5560">Choisis <code style="background:#DCEBEE;border-radius:6px;padding:1px 6px;font-size:15px">installer</code> dans la liste du haut, puis <b>Exécuter</b>.</p><p style="margin:0 0 10px;font-size:16px;line-height:1.5;color:#3D5560">Un écran Google te met en garde : accepte les accès demandés. Au besoin : <b>Paramètres avancés</b>, puis <b>Accéder à Etincel (non sécurisée)</b>. C'est ton propre script. Aucun danger.</p></div></div>
-    <div style="display:flex;gap:14px;margin-bottom:24px"><div style="flex:0 0 40px;width:40px;height:40px;border-radius:20px;background:#0B7285;color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center">4</div><div style="flex:1;min-width:0"><h2 style="margin:6px 0 6px;font-size:20px;font-weight:800">Déploie</h2><p style="margin:0 0 10px;font-size:16px;line-height:1.5;color:#3D5560"><b>Déployer › Nouveau déploiement</b>. Clique sur la roue dentée <i>(à gauche)</i> et sélectionne <b>« Application Web »</b>.</p><p style="margin:0 0 10px;font-size:16px;line-height:1.5;color:#3D5560">Exécuter en tant que : <b>Moi</b>. Accès : <b>Tout le monde</b>. Puis <b>Déployer</b>.</p></div></div>
-    <div style="display:flex;gap:14px;margin-bottom:24px"><div style="flex:0 0 40px;width:40px;height:40px;border-radius:20px;background:#0B7285;color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center">5</div><div style="flex:1;min-width:0"><h2 style="margin:6px 0 6px;font-size:20px;font-weight:800">Ouvre ton lien admin</h2><p style="margin:0 0 10px;font-size:16px;line-height:1.5;color:#3D5560">Dans la fenêtre qui s'ouvre, clique sur le lien admin, situé sous le titre « Application Web URL ». Une page t'informe que ton lien arrive par e-mail. Puis clique sur <b>OK</b>.</p><p style="margin:0 0 10px;font-size:16px;line-height:1.5;color:#3D5560">Il faut l'ouvrir au moins une fois : c'est ce qui envoie l'e-mail avec le lien d'administration.</p></div></div>
-    <div style="display:flex;gap:14px;margin-bottom:24px"><div style="flex:0 0 40px;width:40px;height:40px;border-radius:20px;background:#0B7285;color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center">6</div><div style="flex:1;min-width:0"><h2 style="margin:6px 0 6px;font-size:20px;font-weight:800">Ouvre l'e-mail</h2><p style="margin:0 0 10px;font-size:16px;line-height:1.5;color:#3D5560">Dans l'e-mail « Ton accès admin Étincel' est prêt », clique sur <b>Accès à mes étincel'</b>. Garde ce lien pour toi.</p><p style="margin:0 0 10px;font-size:16px;line-height:1.5;color:#3D5560">À ta première ouverture sur un téléphone, tu auras la possibilité d'installer l'application.</p></div></div>
-    <div style="display:flex;justify-content:center;margin:8px 0 28px"><svg width="150" height="150" viewBox="194 78 164 164" aria-hidden="true"><defs><radialGradient id="lueurJ"><stop offset="0" stop-color="#FFE08A" stop-opacity="0.95"/><stop offset="0.55" stop-color="#FFD25A" stop-opacity="0.45"/><stop offset="1" stop-color="#F2A900" stop-opacity="0"/></radialGradient></defs><circle class="halo" cx="276" cy="160" r="82" fill="url(#lueurJ)"/><g class="scint"><path d="M290.6 159.2 Q302.0 164.1 316.6 161.4" fill="none" stroke="#F2A900" stroke-width="6.16" stroke-linecap="round"/><path d="M287.8 168.6 Q301.5 176.3 314.4 186.5" fill="none" stroke="#F2A900" stroke-width="6.82" stroke-linecap="round"/><path d="M283.8 172.4 Q285.6 182.8 294.4 193.4" fill="none" stroke="#F2A900" stroke-width="6.16" stroke-linecap="round"/><path d="M279.3 174.3 Q284.4 184.9 287.0 199.0" fill="none" stroke="#F2A900" stroke-width="5.94" stroke-linecap="round"/><path d="M269.5 173.4 Q256.8 189.2 250.5 207.3" fill="none" stroke="#F2A900" stroke-width="5.28" stroke-linecap="round"/><path d="M263.4 168.2 Q243.7 176.5 228.3 188.8" fill="none" stroke="#F2A900" stroke-width="6.82" stroke-linecap="round"/><path d="M261.9 165.4 Q246.7 178.8 228.0 183.4" fill="none" stroke="#F2A900" stroke-width="5.50" stroke-linecap="round"/><path d="M261.9 154.3 Q254.6 153.5 243.9 148.3" fill="none" stroke="#F2A900" stroke-width="6.60" stroke-linecap="round"/><path d="M265.0 149.6 Q261.1 141.0 250.8 133.0" fill="none" stroke="#F2A900" stroke-width="5.50" stroke-linecap="round"/><path d="M269.9 146.2 Q265.0 137.3 260.1 124.7" fill="none" stroke="#F2A900" stroke-width="6.82" stroke-linecap="round"/><path d="M277.5 145.1 Q273.2 131.4 277.3 115.9" fill="none" stroke="#F2A900" stroke-width="5.50" stroke-linecap="round"/><path d="M286.0 149.1 Q298.8 141.1 309.0 128.4" fill="none" stroke="#F2A900" stroke-width="6.38" stroke-linecap="round"/><path d="M289.7 154.8 Q308.9 141.4 329.3 136.5" fill="none" stroke="#F2A900" stroke-width="7.04" stroke-linecap="round"/><path d="M270.8 158.9 Q278.1 147.7 291.6 77.7 Q278.1 147.7 280.6 160.8Z" fill="#F2A900"/><path d="M280.6 160.8 Q273.4 172.1 263.5 223.8 Q273.4 172.1 270.8 158.9Z" fill="#F2A900"/><path d="M276.7 155.0 Q287.9 162.3 330.4 171.0 Q287.9 162.3 274.7 164.8Z" fill="#F2A900"/><path d="M274.9 164.8 Q263.5 157.9 208.4 149.1 Q263.5 157.9 276.5 154.9Z" fill="#F2A900"/><circle cx="275.7" cy="159.9" r="8" fill="#F2A900" stroke="#F2A900" stroke-width="5.50"/></g></svg></div>
-    <div id="maj" style="background:#fff;border:1px solid #C9DFE3;border-radius:18px;padding:14px 16px;margin:8px 0 24px"><h2 style="margin:0 0 4px;font-size:18px;font-weight:800;color:#0B5F7A">Mettre à jour</h2><p style="margin:0 0 10px;font-size:14px;font-style:italic;color:#5B7580">Réservé à une gestion avancée.</p><ol style="margin:0;padding-left:20px;font-size:16px;line-height:1.55;color:#3D5560"><li>Ouvre Apps Script et sélectionne le fichier <code style="background:#DCEBEE;border-radius:6px;padding:1px 6px;font-size:15px">Code.gs</code> à gauche.</li><li>Dans la fenêtre de droite : <b>Ctrl+A</b>, puis supprime.</li><li>Clique sur le bouton ci-dessous pour copier le code.<a href="#maj" style="display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:52px;margin:8px 0;border-radius:26px;background:#0B7285;color:#fff;font-weight:800;font-size:17px">Copier le code <span style="background:#fff;color:#0B5F7A;border-radius:12px;padding:2px 9px;font-size:13px;margin-left:8px">v…</span></a></li><li>Colle le script dans la zone vierge de droite avec <b>Ctrl+V</b> (le code copié ci-dessus).</li><li>Choisis <code style="background:#DCEBEE;border-radius:6px;padding:1px 6px;font-size:15px">installer</code> dans la liste du haut, puis <b>Exécuter</b>.</li><li><b>Déployer › Gérer les déploiements › crayon › Nouvelle version</b>.</li><li><b>Attention</b> : ne fais pas « Nouveau déploiement », car l'adresse admin changerait.</li></ol></div>
-    <a href="PDF/LISEZMOI-installer.pdf" style="display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:52px;margin:8px 0;border-radius:26px;border:2px solid #0B7285;background:#fff;color:#0B7285;font-weight:800;font-size:17px">Guide d'installation complet (PDF)</a>
-    <p style="margin:12px 0 0;text-align:center;font-size:14px;color:#5B7580">Tes données restent dans ton Google Drive.</p>
-  </div>
-
-  <div style="background:#12282E;padding:24px 48px;display:flex;flex-wrap:wrap;gap:0 28px;align-items:center"><a href="faq-organisateur.html" style="display:flex;align-items:center;min-height:44px;font-size:16px;font-weight:700;color:#F7F0E1">FAQ organisateur·rices</a><a href="faq-participant.html" style="display:flex;align-items:center;min-height:44px;font-size:16px;font-weight:700;color:#F7F0E1">FAQ participant·es</a><a href="cas-usage.html" style="display:flex;align-items:center;min-height:44px;font-size:16px;font-weight:700;color:#F7F0E1">Cas d'usage</a><a href="comment-ca-marche.html" style="display:flex;align-items:center;min-height:44px;font-size:16px;font-weight:700;color:#F7F0E1">Comment ça marche</a><a href="consentement.html" style="display:flex;align-items:center;min-height:44px;font-size:16px;font-weight:700;color:#F7F0E1">Consentement et données</a><a href="guides.html" style="display:flex;align-items:center;min-height:44px;font-size:16px;font-weight:700;color:#F7F0E1">Guides</a><a href="mentions-legales.html" style="display:flex;align-items:center;min-height:44px;font-size:16px;font-weight:700;color:#F7F0E1">Mentions légales</a></div>
-  <div class="bar-demo" style="position:sticky;bottom:0;z-index:30;margin-top:auto"><a href="demo.html" style="display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:58px;background:#F2A900;color:#12282E;font-weight:800;font-size:18px;box-shadow:0 -4px 14px rgba(18,40,46,.2)">Teste la démo</a></div>
-</div>
-
-<script>document.addEventListener('click',function(e){var b=e.target.closest('[data-bascule]');if(!b)return;var it=b.closest('[data-tg]');if(!it)return;it.classList.toggle('open');var o=it.classList.contains('open');b.setAttribute('aria-expanded',o);it.querySelectorAll('.demo-liste').forEach(function(x){x.classList.toggle('o',o)})});</script>
-
-</body>
-</html>
+<a class="btn clair" href="https://www.etincel.app/PDF/LISEZMOI-installer.pdf">Guide d'installation complet (PDF)</a>
+<p class="discret">Tes données restent dans ton Google Drive.</p>
+</main>
+<script src="compteur.js"></script>
+<script>
+    const PREFS='etincel_prefs',VARS=['--fond','--texte','--titre','--titre2','--bt','--bt2','--bord','--bord2','--discret','--pale','--pale2'];
+    const lire=()=>{try{return JSON.parse(localStorage.getItem(PREFS)||'{}')||{}}catch(e){return{}}},ecrire=p=>{try{localStorage.setItem(PREFS,JSON.stringify(p))}catch(e){}};
+    const TAILLES={petit:.88,moyen:1,grand:1.2};
+    function appliquer(){const p=lire(),r=document.documentElement;VARS.forEach(v=>r.style.removeProperty(v));
+     if(p.theme==='perso'&&Number.isFinite(p.teinte)){const h=Math.round(p.teinte)%360,c={'--fond':[100,97],'--texte':[45,15],'--titre':[70,30],'--titre2':[65,22],'--bt':[85,36],'--bt2':[80,20],'--bord':[70,88],'--bord2':[55,78],'--discret':[25,40],'--pale':[90,92],'--pale2':[75,88]};
+      Object.keys(c).forEach(v=>r.style.setProperty(v,'hsl('+h+','+c[v][0]+'%,'+c[v][1]+'%)'));r.dataset.theme='perso'}
+     else r.dataset.theme=p.theme==='turquoise'||p.theme==='violet'?p.theme:'orange';
+     const bt=getComputedStyle(r).getPropertyValue('--bt').trim(),mt=document.querySelector('meta[name="theme-color"]');if(mt&&bt)mt.setAttribute('content',bt);
+     const z=TAILLES[p.taille]||1;document.querySelector('main').style.zoom=z===1?'':z}
+    appliquer();
+    const panneau=document.getElementById('panneau');
+    document.getElementById('reg').onclick=()=>{if(!panneau.hidden){panneau.hidden=true;return}panneau.hidden=false;panneau.textContent='';
+     const el=(t,x,p,o)=>{const e=document.createElement(t);if(x)e.textContent=x;if(p)p.append(e);return Object.assign(e,o||{})};
+     el('h3','Paramètres',panneau);el('p','Ces choix restent sur cet appareil et ne changent rien pour les autres personnes.',panneau);el('b','Couleurs',panneau);
+     const rangee=el('div','',panneau,{className:'pastilles'}),arc=el('div','',panneau,{className:'arc',hidden:true}),repere=el('i','',arc);
+     const maj=()=>{const p=lire();bs.forEach(([b,id])=>b.classList.toggle('choisi',(p.theme||'orange')===id));if(Number.isFinite(p.teinte))repere.style.left=(p.teinte/360*100)+'%'};
+     const bs=[['orange','Orange','#c2410c'],['turquoise','Bleu turquoise','#0b7fa6'],['violet','Violet','#7e22ce']].map(([id,nom,c])=>{const b=el('button','',rangee,{type:'button',title:nom});b.style.background=c;b.setAttribute('aria-label',nom);
+      b.onclick=()=>{const p=lire();p.theme=id;ecrire(p);appliquer();maj()};return[b,id]});
+     const perso=el('button','',rangee,{type:'button',title:'Choisir ma couleur'});perso.style.background='conic-gradient(hsl(0,85%,50%),hsl(60,90%,50%),hsl(120,70%,40%),hsl(180,80%,40%),hsl(240,85%,55%),hsl(300,75%,50%),hsl(360,85%,50%))';perso.setAttribute('aria-label','Choisir ma couleur');bs.push([perso,'perso']);
+     perso.onclick=()=>{arc.hidden=!arc.hidden;if(!arc.hidden){const p=lire();if(p.theme!=='perso'){p.theme='perso';p.teinte=Number.isFinite(p.teinte)?p.teinte:200;ecrire(p);appliquer()}maj()}};
+     const choisir=ev=>{const r=arc.getBoundingClientRect(),t=Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width))*359,p=lire();p.theme='perso';p.teinte=Math.round(t);ecrire(p);appliquer();maj()};
+     let g=false;arc.onpointerdown=ev=>{g=true;arc.setPointerCapture(ev.pointerId);choisir(ev)};arc.onpointermove=ev=>{if(g)choisir(ev)};arc.onpointerup=arc.onpointercancel=()=>{g=false};maj();
+     el('b','Taille du texte',panneau);const tl=el('div','',panneau,{className:'tailles'});
+     const tb=[['petit','Petit',13],['moyen','Moyen',16],['grand','Grand',19]].map(([id,nom,px])=>{const b=el('button',nom,tl,{type:'button'});b.style.fontSize=px+'px';b.onclick=()=>{const p=lire();p.taille=id;ecrire(p);appliquer();mt()};return[b,id]});
+     const mt=()=>tb.forEach(([b,id])=>b.classList.toggle('choisi',(lire().taille||'moyen')===id));mt()};
+    function compter(evt, version, graine) {
+  try {
+    const u = window.URL_COMPTEUR;
+    if (!u || u.indexOf('https://script.google.com/') !== 0 || typeof fetch !== 'function') return;
+    const envoyer = r => { fetch(u + '?e=' + encodeURIComponent(evt) + '&r=' + encodeURIComponent(r || '') + '&v=' + encodeURIComponent(String(version || '')), {mode: 'no-cors', keepalive: true}).catch(() => {}); };
+    if (evt !== 'install') { envoyer(''); return; }
+    if (localStorage.getItem('etincel_compte')) return;
+    localStorage.setItem('etincel_compte', '1');
+    const brut = new TextEncoder().encode('etincel|' + (graine || Math.random()));
+    if (!(window.crypto && crypto.subtle)) { envoyer(String(Math.random()).slice(2, 14)); return; }
+    crypto.subtle.digest('SHA-256', brut).then(h => envoyer(Array.from(new Uint8Array(h)).slice(0, 6).map(x => x.toString(16).padStart(2, '0')).join(''))).catch(() => {});
+  } catch (e) {}
+}
+let fichier = '';
+fetch('version.json?' + Date.now()).then(r => r.json()).then(v => {
+  fichier = v.fichier; document.getElementById('v').textContent = 'v' + v.version;
+}).catch(() => { document.getElementById('v').textContent = ''; });
+document.getElementById('copier').onclick = async () => {
+  const retour = document.getElementById('retour'), zone = document.getElementById('coller');
+  retour.textContent = 'Un instant…'; zone.hidden = true;
+  try {
+    const texte = await (await fetch(fichier + '?' + Date.now())).text();
+    if (!texte.includes('function installer')) throw new Error('fichier'); compter('maj', (document.getElementById('v').textContent || '').replace(/^v/, ''));
+    try { await navigator.clipboard.writeText(texte); retour.textContent = '✓ Code copié : colle-le dans Apps Script.'; }
+    catch (e) { zone.value = texte; zone.hidden = false; zone.select(); retour.textContent = document.execCommand('copy') ? '✓ Code copié : colle-le dans Apps Script.' : 'Sélectionne tout le texte ci-dessous (Ctrl+A), puis copie-le (Ctrl+C).'; }
+  } catch (e) { retour.textContent = 'Le code n\'a pas pu être chargé. Réessaie dans un instant.'; }
+};
+</script>
+</body></html>
