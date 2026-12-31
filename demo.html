@@ -156,5 +156,13 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 
 <script>document.addEventListener('click',function(e){var b=e.target.closest('[data-bascule]');if(!b)return;var it=b.closest('[data-tg]');if(!it)return;it.classList.toggle('open');var o=it.classList.contains('open');b.setAttribute('aria-expanded',o);it.querySelectorAll('.demo-liste').forEach(function(x){x.classList.toggle('o',o)})});</script>
 
+<script>
+/* Compteur anonyme de la démo : aucun cookie, aucun identifiant. Compte la page vue (une fois par visite) et les clics vers l'accès admin ou participant. */
+(function(){var U='https://script.google.com/macros/s/AKfycbw04UBcR4sZ98S5ODc_ecmTD-POJAoYZL81Z0BnV87sEKnpOP-VAPlQBLN-10TFTBZKow/exec';
+function c(e){try{fetch(U+'?e='+e+'&r=&v=',{mode:'no-cors',keepalive:true}).catch(function(){});}catch(x){}}
+try{if(!sessionStorage.getItem('etincel_demo_vue')){sessionStorage.setItem('etincel_demo_vue','1');c('demo_vue');}}catch(x){c('demo_vue');}
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href*="app.etincel.app"]');if(!a)return;var h=a.getAttribute('href')||'';
+if(/[?&]admin=/.test(h))c('demo_admin');else if(/[?&]p=/.test(h))c('demo_participant');});})();
+</script>
 </body>
 </html>
