@@ -165,6 +165,24 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 /* Prix et fonctions lus dans le Sheet gestion (onglets Tarifs et Options, lecture publique ?tarifs=1). Sans réponse, la page garde son texte. */
 (function () {
   var URL_GESTION = 'https://script.google.com/macros/s/AKfycbw04UBcR4sZ98S5ODc_ecmTD-POJAoYZL81Z0BnV87sEKnpOP-VAPlQBLN-10TFTBZKow/exec';
+
+  /* ===== RETOUR DE PAIEMENT STRIPE : message après le règlement (?paiement=ok&s=…) ou l'abandon (?paiement=annule) ===== */
+  (function retourPaiement() {
+    var u = new URLSearchParams(window.location.search), etat = u.get('paiement');
+    if (etat !== 'ok' && etat !== 'annule') return;
+    var h1 = document.querySelector('h1'); if (!h1 || !h1.parentNode) return;
+    var b = document.createElement('div'); b.setAttribute('role', 'status'); b.setAttribute('aria-live', 'polite');
+    b.style.cssText = 'margin:0 0 20px;padding:16px 18px;border-radius:14px;font-size:17px;line-height:1.5;font-weight:600;' + (etat === 'ok' ? 'background:#E3F4E8;border:2px solid #1B7A3E;color:#14532B' : 'background:#FFF4E0;border:2px solid #C9842D;color:#6B4200');
+    b.textContent = etat === 'ok' ? 'Merci, ton paiement est bien reçu. Ton option sera activée très vite, et tu seras prévenu·e par e-mail.' : 'Le paiement a été annulé : rien n\'a été débité. Tu peux reprendre ta commande quand tu veux.';
+    h1.parentNode.insertBefore(b, h1);
+    var s = u.get('s');
+    if (etat === 'ok' && s && /^cs_(test|live)_[A-Za-z0-9]+$/.test(s)) {
+      fetch(URL_GESTION + '?paye=' + encodeURIComponent(s)).then(function (r) { return r.json(); }).then(function (r) {
+        if (r && r.ok && r.choix) b.textContent = 'Merci, ton paiement de ' + String(r.montant).replace('.', ',') + ' € est bien reçu (' + r.choix + '). Ton option sera activée très vite, et tu seras prévenu·e par e-mail.';
+      }).catch(function () {});
+    }
+    try { window.history.replaceState(null, '', window.location.pathname); } catch (e) {}
+  })();
   function eur(t) { var n = String(t.prix).replace('.', ','); return n + ' €' + (/an/i.test(t.periode) ? ' par an' : (/mois/i.test(t.periode) ? ' par mois' : '')); }
   var ouverte = null, bulle = null;
   function fermer() { if (ouverte) { ouverte.p.hidden = true; ouverte.ic.style.background = 'transparent'; ouverte.ic.style.color = '#0B6E85'; ouverte.d.setAttribute('aria-expanded', 'false'); ouverte = null; } }

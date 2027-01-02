@@ -91,9 +91,10 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(adr)) { msg.textContent = 'Cette adresse e-mail ne semble pas valide.'; mail.focus(); return; }
       if (!case_.checked) { msg.textContent = 'Coche la case pour que nous puissions t\'écrire.'; case_.focus(); return; }
       ok.disabled = true; ok.style.opacity = '.6'; msg.style.color = '#4B5D63'; msg.textContent = 'Un instant…';
-      var q = '?commander=1&rep=' + encodeURIComponent(rep) + '&email=' + encodeURIComponent(adr) + '&choix=' + encodeURIComponent(o.codes.join(',')) + '&consent=1&src=site';
+      var q = '?commander=1&rep=' + encodeURIComponent(rep) + '&email=' + encodeURIComponent(adr) + '&choix=' + encodeURIComponent(o.codes.join(',')) + '&consent=1&src=site&direct=1';
       fetch(o.url + q).then(function (r) { return r.json(); }).then(function (r) {
         if (!r || !r.ok) { ok.disabled = false; ok.style.opacity = ''; msg.style.color = '#B3261E'; msg.textContent = (r && r.err) || 'La commande n\'a pas pu partir. Réessaie, ou écris-nous.'; return; }
+        if (r.lien && /^https:\/\/checkout\.stripe\.com\//.test(r.lien)) { boite.textContent = ''; el('p', 'Ouverture de la page de paiement sécurisée…', boite, 'margin:0 0 10px;font-weight:700'); window.location.href = r.lien; return; }
         boite.textContent = '';
         el('h2', 'C\'est envoyé', boite, 'margin:0 0 8px;font-size:22px;color:#1B7A3E');
         var p = el('p', '', boite, 'margin:0 0 10px');
